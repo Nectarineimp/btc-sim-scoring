@@ -29,8 +29,13 @@ def load_actuals(actuals_path: str = "data/actuals.csv", include_in_progress: bo
     df = pd.read_csv(actuals_path)
     df["Month"] = df["Month"].astype(str)
     
-    if not include_in_progress and "Status" in df.columns:
-        df = df[df["Status"].str.upper() == "CLOSED"].copy()
+    if not include_in_progress:
+        if "Status" in df.columns:
+            df = df[df["Status"].str.upper() == "CLOSED"].copy()
+        else:
+            current_period = pd.Timestamp.today().to_period("M")
+            periods = pd.to_datetime(df["Month"], format="%Y-%m").dt.to_period("M")
+            df = df[periods < current_period].copy()
 
     return df.sort_values("Month").reset_index(drop=True)
 

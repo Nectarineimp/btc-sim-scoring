@@ -59,7 +59,7 @@ def generate_markdown_report(
     leaderboard: pd.DataFrame,
     output_path: str = "output/performance_audit.md",
 ):
-    os.makedirs(os.path.dirname(output_path), exist_ok=True)
+    os.makedirs(os.path.dirname(output_path) or ".", exist_ok=True)
 
     lines = [
         "# Forward 12-Month Bitcoin Pricing Models: Empirical Performance Audit",
@@ -93,7 +93,7 @@ def generate_markdown_report(
         ordered_models = m_ranks["Model"].tolist()
         
         first_row = m_ranks.iloc[0]
-        act_str = f"${first_row['Actual_Low']:,.0f} -${first_row['Actual_High']:,.0f}"
+        act_str = f"${first_row['Actual_Low']:,.0f} – ${first_row['Actual_High']:,.0f}"
 
         row_str = f"| **{m}** | " + " | ".join([f"`{mod}`" for mod in ordered_models]) + f" | {act_str} |"
         lines.append(row_str)
